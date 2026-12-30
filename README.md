@@ -1,6 +1,6 @@
 # AI Resume Analyzer (Streamlit)
 
-A single-page Streamlit application that extracts text from PDF resumes and uses Groq-hosted Llama models to provide resume feedback and job-description matching.
+A single-page Streamlit application that extracts text from PDF resumes and uses a Groq-hosted model to provide resume feedback and job-description matching.
 
 ## Features
 - PDF resume upload (up to 10 MB; text-based PDFs)
@@ -8,7 +8,7 @@ A single-page Streamlit application that extracts text from PDF resumes and uses
 - Skills, education, experience, projects and certifications extraction
 - Strengths, improvement recommendations and missing-information checks
 - Resume-to-job-description comparison and skill-gap suggestions
-- Downloadable JSON reports
+- Downloadable readable (Markdown) and JSON reports
 - No MongoDB, Node.js, React or Express required
 
 ## Run locally
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Open the local URL printed by Streamlit (usually http://localhost:8501). Enter a Groq API key in the sidebar. Alternatively, create `.streamlit/secrets.toml` using `.streamlit/secrets.toml.example` and add your key there. Never commit the real secrets file.
+Open the local URL printed by Streamlit (usually http://localhost:8501). Enter a Groq API key in the sidebar. Alternatively, add `GROQ_API_KEY` to `.streamlit/secrets.toml`. Visitors to a deployed app then use your quota without seeing the key. Never commit the real secrets file.
 
 ## Deploy on Streamlit Community Cloud
 1. Push this folder to a GitHub repository.
@@ -47,7 +47,7 @@ Open the local URL printed by Streamlit (usually http://localhost:8501). Enter a
 
 ## Notes and limitations
 - Groq API key and internet access are required for AI features. API quotas and model availability depend on your Groq account.
-- The default model is `llama-3.3-70b-versatile`; change it in the sidebar if it is unavailable to your account.
+- The default model is `openai/gpt-oss-120b`; change it in the sidebar if it is unavailable to your account.
 - The PDF extractor reads selectable text. Scanned/image-only PDFs need OCR and are not supported in this starter version.
 - Files are processed in memory and are not stored in a database by this app. Resume text is sent to Groq when you request analysis. Review provider privacy terms before uploading personal information.
 - Scores are indicative AI feedback, not a real ATS score or a hiring decision.
@@ -60,10 +60,26 @@ Open the local URL printed by Streamlit (usually http://localhost:8501). Enter a
 │   ├── config.toml
 │   └── secrets.toml.example
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── requirements.txt
+├── resume_utils.py
+├── test_resume_utils.py
 └── streamlit_app.py
 ```
 
+## Product thinking
+- **Problem:** job seekers, especially freshers, often don't know what their resume is missing for a role.
+- **Users:** students and early-career applicants.
+- **Trade-offs:** no accounts or database (simpler and more private, but no history); text PDFs only (no OCR).
+- **Success measures to track:** completed analyses, errors per analysis, and whether users find the suggestions useful.
+- **Next:** OCR for scanned PDFs, then side-by-side comparison of resume versions.
+
+## Tests
+```bash
+pip install pytest
+pytest
+```
+
 ## License
-Add a license before distributing this project. Ensure you have rights to any source code and assets you include.
+MIT. See [LICENSE](LICENSE).
